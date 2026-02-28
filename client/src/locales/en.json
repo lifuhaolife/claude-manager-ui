@@ -1,0 +1,150 @@
+{
+  "app": {
+    "name": "Claude Manager",
+    "version": "v1.0.0"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "skills": "Skills",
+    "agents": "Agents",
+    "hooks": "Hooks",
+    "commands": "Commands",
+    "plugins": "Plugins",
+    "config": "Config",
+    "export": "Export"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Your Claude Code configuration at a glance",
+    "stats": {
+      "skills": "Skills",
+      "agents": "Agents",
+      "commands": "Commands",
+      "plugins": "Plugins",
+      "rules": "Rules",
+      "configFiles": "Config Files"
+    },
+    "contextAdvisor": {
+      "title": "Context Advisor",
+      "subtitle": "Frequently used skills"
+    },
+    "availableAgents": "Available Agents",
+    "slashCommands": "Slash Commands",
+    "viewAll": "View all"
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "skills available",
+    "searchPlaceholder": "Search skills...",
+    "noResults": "No skills match your filters",
+    "noSkills": "No skills found in ~/.claude/skills/",
+    "all": "All",
+    "source": {
+      "global": "global",
+      "plugin": "plugin"
+    }
+  },
+  "agents": {
+    "title": "Agents",
+    "subtitle": "agents configured",
+    "searchPlaceholder": "Search agents...",
+    "noResults": "No agents match your search",
+    "noAgents": "No agents found in ~/.claude/agents/",
+    "trigger": "Trigger",
+    "model": "Model"
+  },
+  "hooks": {
+    "title": "Hooks",
+    "subtitle": "hooks configured in settings.json",
+    "refresh": "Refresh",
+    "conflicts": {
+      "title": "Hook Conflicts Detected",
+      "hooks": "hooks"
+    },
+    "noHooks": "No hooks configured in ~/.claude/settings.json",
+    "matcher": "Matcher",
+    "configEditor": "Add hooks via the Config editor"
+  },
+  "commands": {
+    "title": "Commands",
+    "subtitle": "slash commands available",
+    "searchPlaceholder": "Search commands...",
+    "noResults": "No commands match your search",
+    "noCommands": "No commands found in ~/.claude/commands/"
+  },
+  "plugins": {
+    "title": "Plugins",
+    "enabled": "enabled",
+    "disabled": "disabled",
+    "of": "of",
+    "totalSkills": "total skills",
+    "totalCommands": "total commands",
+    "noAssets": "No assets detected",
+    "noPlugins": "No plugins found in ~/.claude/plugins/",
+    "installTip": "Install plugins using Claude Code's /plugin command"
+  },
+  "config": {
+    "title": "Config Editor",
+    "subtitle": "Edit global Claude configuration files",
+    "reload": "Reload",
+    "save": "Save",
+    "saving": "Saving...",
+    "claudemd": "CLAUDE.md",
+    "settings": "settings.json"
+  },
+  "export": {
+    "title": "Export Configuration",
+    "subtitle": "Export selected configuration to a project's .claude/ directory",
+    "steps": {
+      "select": "Select Content",
+      "preview": "Preview",
+      "export": "Export"
+    },
+    "coreFiles": "Core Files",
+    "targetDir": "Target Directory",
+    "targetDirHint": "The .claude/ folder will be created inside this directory",
+    "placeholder": "e.g. C:/projects/my-project",
+    "previewExport": "Preview Export",
+    "filesToExport": "Files to Export",
+    "exportDestination": "Export Destination",
+    "back": "Back",
+    "exportNow": "Export Now",
+    "exportComplete": "Export Complete!",
+    "filesExported": "files exported",
+    "exportAnother": "Export Another",
+    "selected": "selected",
+    "directory": "directory"
+  },
+  "common": {
+    "search": "Search",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "enabled": "enabled",
+    "disabled": "disabled",
+    "refresh": "Refresh",
+    "quickSearch": "Quick search",
+    "clear": "None"
+  },
+  "keyboard": {
+    "navigate": "navigate",
+    "open": "open",
+    "close": "close"
+  },
+  "toast": {
+    "pluginEnabled": "Plugin {{name}} enabled",
+    "pluginDisabled": "Plugin {{name}} disabled",
+    "toggleFailed": "Failed to toggle plugin: {{error}}",
+    "configSaved": "Configuration saved!",
+    "configLoadFailed": "Failed to load config: {{error}}",
+    "configSaveFailed": "Failed to save: {{error}}",
+    "exportSuccess": "Exported {{count}} files to {{dir}}",
+    "exportFailed": "Export failed: {{error}}",
+    "previewFailed": "Preview failed: {{error}}"
+  }
+}

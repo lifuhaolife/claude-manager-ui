@@ -1,0 +1,16 @@
+{
+  "name": "claude-manager-ui",
+  "version": "1.0.0",
+  "description": "Visual management tool for Claude Code configuration — browse skills, agents, commands, and plugins with a beautiful dark UI",
+  "author": "Claude Manager",
+  "commands": [
+    {
+      "name": "ui",
+      "description": "Launch Claude Manager UI in your browser",
+      "file": ".claude/commands/ui.md"
+    }
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

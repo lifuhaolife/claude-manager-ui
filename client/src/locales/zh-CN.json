@@ -1,0 +1,150 @@
+{
+  "app": {
+    "name": "Claude Manager",
+    "version": "v1.0.0"
+  },
+  "nav": {
+    "dashboard": "概览",
+    "skills": "技能",
+    "agents": "代理",
+    "hooks": "钩子",
+    "commands": "命令",
+    "plugins": "插件",
+    "config": "配置",
+    "export": "导出"
+  },
+  "dashboard": {
+    "title": "概览",
+    "subtitle": "一目了然地查看你的 Claude Code 配置",
+    "stats": {
+      "skills": "技能",
+      "agents": "代理",
+      "commands": "命令",
+      "plugins": "插件",
+      "rules": "规则",
+      "configFiles": "配置文件"
+    },
+    "contextAdvisor": {
+      "title": "上下文顾问",
+      "subtitle": "常用技能"
+    },
+    "availableAgents": "可用代理",
+    "slashCommands": "斜杠命令",
+    "viewAll": "查看全部"
+  },
+  "skills": {
+    "title": "技能",
+    "subtitle": "个技能可用",
+    "searchPlaceholder": "搜索技能...",
+    "noResults": "没有技能符合筛选条件",
+    "noSkills": "在 ~/.claude/skills/ 中未找到技能",
+    "all": "全部",
+    "source": {
+      "global": "全局",
+      "plugin": "插件"
+    }
+  },
+  "agents": {
+    "title": "代理",
+    "subtitle": "个代理已配置",
+    "searchPlaceholder": "搜索代理...",
+    "noResults": "没有代理符合搜索条件",
+    "noAgents": "在 ~/.claude/agents/ 中未找到代理",
+    "trigger": "触发条件",
+    "model": "模型"
+  },
+  "hooks": {
+    "title": "钩子",
+    "subtitle": "个钩子已在 settings.json 中配置",
+    "refresh": "刷新",
+    "conflicts": {
+      "title": "检测到钩子冲突",
+      "hooks": "个钩子"
+    },
+    "noHooks": "在 ~/.claude/settings.json 中未配置钩子",
+    "matcher": "匹配器",
+    "configEditor": "通过配置编辑器添加钩子"
+  },
+  "commands": {
+    "title": "命令",
+    "subtitle": "个斜杠命令可用",
+    "searchPlaceholder": "搜索命令...",
+    "noResults": "没有命令符合搜索条件",
+    "noCommands": "在 ~/.claude/commands/ 中未找到命令"
+  },
+  "plugins": {
+    "title": "插件",
+    "enabled": "已启用",
+    "disabled": "已禁用",
+    "of": "/",
+    "totalSkills": "个技能",
+    "totalCommands": "个命令",
+    "noAssets": "未检测到资源",
+    "noPlugins": "在 ~/.claude/plugins/ 中未找到插件",
+    "installTip": "使用 Claude Code 的 /plugin 命令安装插件"
+  },
+  "config": {
+    "title": "配置编辑器",
+    "subtitle": "编辑全局 Claude 配置文件",
+    "reload": "重新加载",
+    "save": "保存",
+    "saving": "保存中...",
+    "claudemd": "CLAUDE.md",
+    "settings": "settings.json"
+  },
+  "export": {
+    "title": "导出配置",
+    "subtitle": "将选中的配置导出到项目的 .claude/ 目录",
+    "steps": {
+      "select": "选择内容",
+      "preview": "预览",
+      "export": "导出"
+    },
+    "coreFiles": "核心文件",
+    "targetDir": "目标目录",
+    "targetDirHint": ".claude/ 文件夹将在该目录内创建",
+    "placeholder": "例如：C:/projects/my-project",
+    "previewExport": "预览导出",
+    "filesToExport": "要导出的文件",
+    "exportDestination": "导出目标",
+    "back": "返回",
+    "exportNow": "立即导出",
+    "exportComplete": "导出完成！",
+    "filesExported": "个文件已导出",
+    "exportAnother": "导出其他配置",
+    "selected": "已选择",
+    "directory": "目录"
+  },
+  "common": {
+    "search": "搜索",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "close": "关闭",
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "enabled": "已启用",
+    "disabled": "已禁用",
+    "refresh": "刷新",
+    "quickSearch": "快速搜索",
+    "clear": "清空"
+  },
+  "keyboard": {
+    "navigate": "导航",
+    "open": "打开",
+    "close": "关闭"
+  },
+  "toast": {
+    "pluginEnabled": "插件 {{name}} 已启用",
+    "pluginDisabled": "插件 {{name}} 已禁用",
+    "toggleFailed": "切换插件失败：{{error}}",
+    "configSaved": "配置已保存！",
+    "configLoadFailed": "加载配置失败：{{error}}",
+    "configSaveFailed": "保存配置失败：{{error}}",
+    "exportSuccess": "已导出 {{count}} 个文件到 {{dir}}",
+    "exportFailed": "导出失败：{{error}}",
+    "previewFailed": "预览失败：{{error}}"
+  }
+}
