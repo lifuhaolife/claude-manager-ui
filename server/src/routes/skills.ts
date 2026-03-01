@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import * as path from 'path';
 import { PATHS, CLAUDE_HOME } from '../utils/paths';
-import { readFileIfExists, writeFileSafe, listFilesInDir, listDirsInDir } from '../utils/fs';
+import { readFileIfExists, writeFileSafe, listFilesInDir, listDirsInDir, deleteFileSafe, ensureDir } from '../utils/fs';
 import { parseMarkdownFile } from '../utils/parser';
+import { validateBody, CreateSkillSchema } from '../middleware/validation';
+import { writeLimiter } from '../middleware/rateLimit';
 
 const router = Router();
 
@@ -22,6 +24,113 @@ router.get('/:name', (req, res) => {
     return;
   }
   res.json(skill);
+});
+
+// POST /api/skills - Create a new skill
+router.post('/', writeLimiter, validateBody(CreateSkillSchema), (req, res) => {
+  const { name, content, description } = req.body;
+
+  // Ensure skills directory exists
+  ensureDir(PATHS.skills);
+
+  // Create file path
+  const filePath = path.join(PATHS.skills, `${name}.md`);
+
+  // Check if skill already exists
+  const existingContent = readFileIfExists(filePath);
+  if (existingContent) {
+    res.status(409).json({
+      error: 'Skill already exists',
+      message: `A skill named "${name}" already exists. Use PUT to update it.`
+    });
+    return;
+  }
+
+  try {
+    // Prepare content with optional frontmatter
+    let fileContent = content;
+    if (description) {
+      fileContent = `---
+description: ${description}
+---
+
+${content}`;
+    }
+
+    writeFileSafe(filePath, fileContent);
+
+    // Return the created skill
+    const savedContent = readFileIfExists(filePath);
+    if (savedContent) {
+      const skill = parseMarkdownFile(filePath, savedContent);
+      res.status(201).json({
+        success: true,
+        message: 'Skill created successfully',
+        skill: { ...skill, source: 'global' }
+      });
+    } else {
+      res.status(201).json({
+        success: true,
+        message: 'Skill created successfully',
+        filePath
+      });
+    }
+  } catch (err) {
+    console.error('Error creating skill:', err);
+    res.status(500).json({
+      error: 'Failed to create skill',
+      message: err instanceof Error ? err.message : String(err)
+    });
+  }
+});
+
+// DELETE /api/skills/:name - Delete a skill
+router.delete('/:name', writeLimiter, (req, res) => {
+  const { name } = req.params;
+
+  // Validate name to prevent directory traversal
+  if (name.includes('..') || name.includes('/') || name.includes('\\')) {
+    res.status(400).json({
+      error: 'Invalid skill name',
+      message: 'Skill name cannot contain path separators or parent directory references'
+    });
+    return;
+  }
+
+  // Find the skill file
+  const filePath = path.join(PATHS.skills, `${name}.md`);
+
+  // Check if file exists
+  const content = readFileIfExists(filePath);
+  if (!content) {
+    res.status(404).json({
+      error: 'Skill not found',
+      message: `No skill named "${name}" found`
+    });
+    return;
+  }
+
+  try {
+    const deleted = deleteFileSafe(filePath);
+    if (deleted) {
+      res.json({
+        success: true,
+        message: 'Skill deleted successfully',
+        name
+      });
+    } else {
+      res.status(500).json({
+        error: 'Failed to delete skill',
+        message: 'Could not delete the skill file'
+      });
+    }
+  } catch (err) {
+    console.error('Error deleting skill:', err);
+    res.status(500).json({
+      error: 'Failed to delete skill',
+      message: err instanceof Error ? err.message : String(err)
+    });
+  }
 });
 
 router.put('/:name', (req, res) => {

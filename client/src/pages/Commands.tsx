@@ -15,8 +15,6 @@ function CommandCard({ cmd, isSelected, onClick }: {
   isSelected: boolean;
   onClick: () => void;
 }) {
-  const { t } = useTranslation();
-
   return (
     <motion.button
       initial={{ opacity: 0, y: 8 }}

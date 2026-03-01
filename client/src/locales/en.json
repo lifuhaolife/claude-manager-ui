@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Claude Manager",
-    "version": "v1.0.0"
+    "version": "v1.0.0",
+    "description": "Visual management tool for Claude Code configuration ecosystem"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -11,7 +12,9 @@
     "commands": "Commands",
     "plugins": "Plugins",
     "config": "Config",
-    "export": "Export"
+    "export": "Export",
+    "templates": "Templates",
+    "sync": "Sync"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -145,6 +148,109 @@
     "configSaveFailed": "Failed to save: {{error}}",
     "exportSuccess": "Exported {{count}} files to {{dir}}",
     "exportFailed": "Export failed: {{error}}",
-    "previewFailed": "Preview failed: {{error}}"
+    "previewFailed": "Preview failed: {{error}}",
+    "skillCreated": "Skill created successfully",
+    "skillDeleted": "Skill deleted successfully",
+    "agentCreated": "Agent created successfully",
+    "agentDeleted": "Agent deleted successfully",
+    "commandCreated": "Command created successfully",
+    "commandDeleted": "Command deleted successfully",
+    "createFailed": "Failed to create: {{error}}",
+    "deleteFailed": "Failed to delete: {{error}}",
+    "invalidName": "Name must be lowercase alphanumeric with dashes only",
+    "nameRequired": "Name is required",
+    "contentRequired": "Content is required"
+  },
+  "dialogs": {
+    "createSkill": {
+      "title": "Create New Skill",
+      "nameLabel": "Name",
+      "namePlaceholder": "my-skill-name",
+      "nameHint": "Lowercase letters, numbers, and dashes only",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Brief description of the skill",
+      "contentLabel": "Content",
+      "contentPlaceholder": "# My Skill\n\nDescription of what this skill does...\n\n## Usage\n\nInstructions here...",
+      "createButton": "Create Skill",
+      "creating": "Creating..."
+    },
+    "deleteConfirm": {
+      "title": "Delete {{type}}",
+      "message": "Are you sure you want to delete this {{type}}? This action cannot be undone.",
+      "delete": "Delete",
+      "deleting": "Deleting...",
+      "cancel": "Cancel"
+    }
+  },
+  "templates": {
+    "title": "Templates",
+    "subtitle": "Create skills and agents from predefined templates",
+    "categories": {
+      "all": "All",
+      "skills": "Skills",
+      "agents": "Agents"
+    },
+    "useTemplate": "Use Template",
+    "preview": "Preview",
+    "noTemplates": "No templates available",
+    "builtIn": "Built-in",
+    "custom": "Custom"
+  },
+  "sync": {
+    "title": "Project Sync",
+    "subtitle": "Sync configurations across multiple projects",
+    "selectProject": "Select Project",
+    "noProjects": "No projects found",
+    "scanProjects": "Scan for Projects",
+    "preview": "Preview Sync",
+    "execute": "Execute Sync",
+    "conflicts": "{{count}} conflicts detected",
+    "noConflicts": "No conflicts",
+    "resolution": {
+      "source": "Use source (global)",
+      "target": "Keep target (project)",
+      "skip": "Skip conflicting files"
+    },
+    "synced": "{{count}} items synced successfully",
+    "errors": "{{count}} errors occurred"
+  },
+  "diff": {
+    "title": "Configuration Diff",
+    "added": "Added",
+    "removed": "Removed",
+    "unchanged": "Unchanged",
+    "lines": "lines"
+  },
+  "realtime": {
+    "connected": "Connected to real-time updates",
+    "disconnected": "Disconnected from real-time updates",
+    "fileChanged": "File changed: {{name}}",
+    "fileAdded": "File added: {{name}}",
+    "fileDeleted": "File deleted: {{name}}"
+  },
+  "accessibility": {
+    "skipToMain": "Skip to main content",
+    "mainNavigation": "Main navigation",
+    "closeDialog": "Close dialog",
+    "openSearch": "Open search (⌘K)",
+    "currentPage": "Current page: {{page}}"
+  },
+  "errors": {
+    "notFound": "{{resource}} not found",
+    "alreadyExists": "{{resource}} already exists",
+    "invalidInput": "Invalid input: {{details}}",
+    "unauthorized": "You are not authorized to perform this action",
+    "forbidden": "Access denied",
+    "tooManyRequests": "Too many requests. Please wait and try again.",
+    "serverError": "A server error occurred. Please try again later.",
+    "networkError": "Network error. Please check your connection.",
+    "unknownError": "An unexpected error occurred"
+  },
+  "validation": {
+    "required": "{{field}} is required",
+    "tooLong": "{{field}} is too long (max {{max}} characters)",
+    "tooShort": "{{field}} is too short (min {{min}} characters)",
+    "invalidFormat": "{{field}} has invalid format",
+    "invalidChars": "{{field}} contains invalid characters"
   }
 }

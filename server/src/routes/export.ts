@@ -3,6 +3,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { PATHS, CLAUDE_HOME } from '../utils/paths';
 import { readFileIfExists, writeFileSafe, ensureDir, listFilesInDir, listDirsInDir } from '../utils/fs';
+import { validateExportTarget, PathSecurityError } from '../middleware/pathValidation';
+import { validateBody, ExportConfigSchema } from '../middleware/validation';
 
 const router = Router();
 
@@ -24,23 +26,38 @@ interface ExportPreview {
 }
 
 // POST /api/export/preview - preview what will be exported
-router.post('/preview', (req, res) => {
-  const config = req.body as ExportConfig;
+router.post('/preview', validateBody(ExportConfigSchema), (req, res) => {
+  const config = req.body;
   const preview = buildExportPreview(config);
   res.json(preview);
 });
 
 // POST /api/export/run - actually export
-router.post('/run', (req, res) => {
-  const config = req.body as ExportConfig;
+router.post('/run', validateBody(ExportConfigSchema), (req, res) => {
+  const config = req.body;
 
   if (!config.targetDir) {
     res.status(400).json({ error: 'Target directory is required' });
     return;
   }
 
+  // Security: Validate the target directory path
+  let validatedTargetDir: string;
   try {
-    const claudeDir = path.join(config.targetDir, '.claude');
+    validatedTargetDir = validateExportTarget(config.targetDir);
+  } catch (err) {
+    if (err instanceof PathSecurityError) {
+      res.status(400).json({
+        error: 'Invalid target directory',
+        message: err.message
+      });
+      return;
+    }
+    throw err;
+  }
+
+  try {
+    const claudeDir = path.join(validatedTargetDir, '.claude');
     ensureDir(claudeDir);
 
     const exported: string[] = [];
@@ -117,9 +134,13 @@ router.post('/run', (req, res) => {
       exported.push('rules/');
     }
 
-    res.json({ success: true, exported, targetDir: config.targetDir });
+    res.json({ success: true, exported, targetDir: validatedTargetDir });
   } catch (err) {
-    res.status(500).json({ error: String(err) });
+    console.error('Export error:', err);
+    res.status(500).json({
+      error: 'Export failed',
+      message: err instanceof Error ? err.message : String(err)
+    });
   }
 });
 

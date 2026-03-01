@@ -52,10 +52,12 @@ export function Sidebar() {
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.3 }}
       className="glass flex w-56 flex-col border-r border-zinc-800/60"
+      role="navigation"
+      aria-label="Main navigation"
     >
       {/* Logo */}
       <div className="flex items-center gap-3 px-5 py-5 border-b border-zinc-800/60">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20 glow-primary">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20 glow-primary" aria-hidden="true">
           <span className="text-lg font-bold text-gradient">C</span>
         </div>
         <div className="flex-1 min-w-0">
@@ -65,13 +67,15 @@ export function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-3 px-2">
-        <div className="space-y-0.5">
+      <nav className="flex-1 overflow-y-auto py-3 px-2" aria-label="Primary">
+        <div className="space-y-0.5" role="menubar">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === '/'}
+              role="menuitem"
+              aria-label={t(`nav.${item.labelKey}`)}
               className={({ isActive }) =>
                 cn(
                   'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all duration-150',
@@ -83,10 +87,10 @@ export function Sidebar() {
             >
               {({ isActive }) => (
                 <>
-                  <item.icon className={cn('h-4 w-4 flex-shrink-0', isActive ? 'text-primary' : '')} />
+                  <item.icon className={cn('h-4 w-4 flex-shrink-0', isActive ? 'text-primary' : '')} aria-hidden="true" />
                   <span className="flex-1">{t(`nav.${item.labelKey}`)}</span>
                   {isActive && (
-                    <ChevronRight className="h-3 w-3 text-primary opacity-60" />
+                    <ChevronRight className="h-3 w-3 text-primary opacity-60" aria-hidden="true" />
                   )}
                 </>
               )}
@@ -97,9 +101,9 @@ export function Sidebar() {
 
       {/* Footer stats */}
       {scanResult && (
-        <div className="border-t border-zinc-800/60 px-4 py-3">
+        <div className="border-t border-zinc-800/60 px-4 py-3" aria-label="Statistics">
           <div className="text-xs text-zinc-500 mb-2">{t('plugins.enabled')}</div>
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5" role="list" aria-label="Resource counts">
             <StatPill label={t('nav.skills')} value={scanResult.counts.skills} />
             <StatPill label={t('nav.agents')} value={scanResult.counts.agents} />
             <StatPill label={t('nav.commands')} value={scanResult.counts.commands} />
@@ -112,11 +116,14 @@ export function Sidebar() {
       <div className="border-t border-zinc-800/60 px-4 py-3 relative">
         <button
           onClick={() => setShowLangMenu(!showLangMenu)}
+          aria-expanded={showLangMenu}
+          aria-haspopup="true"
+          aria-label={`Current language: ${currentLang.native}. Click to change language.`}
           className="flex items-center gap-2 w-full rounded-lg px-2.5 py-2 text-xs text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200 transition-colors"
         >
-          <Globe className="h-3.5 w-3.5" />
+          <Globe className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="flex-1 text-left">{currentLang.native}</span>
-          <Check className="h-3 w-3 opacity-50" />
+          <Check className="h-3 w-3 opacity-50" aria-hidden="true" />
         </button>
 
         {showLangMenu && (
@@ -124,12 +131,19 @@ export function Sidebar() {
             <div
               className="fixed inset-0 z-40"
               onClick={() => setShowLangMenu(false)}
+              aria-hidden="true"
             />
-            <div className="absolute bottom-full left-2 right-2 mb-1 glass-card rounded-lg border border-zinc-700 overflow-hidden z-50">
+            <div
+              className="absolute bottom-full left-2 right-2 mb-1 glass-card rounded-lg border border-zinc-700 overflow-hidden z-50"
+              role="menu"
+              aria-label="Language selection"
+            >
               {languages.map((lang) => (
                 <button
                   key={lang.code}
                   onClick={() => changeLanguage(lang.code)}
+                  role="menuitem"
+                  aria-selected={i18n.language === lang.code}
                   className={cn(
                     'flex items-center justify-between w-full px-3 py-2 text-xs transition-colors',
                     i18n.language === lang.code
@@ -139,7 +153,7 @@ export function Sidebar() {
                 >
                   <span>{lang.native}</span>
                   {i18n.language === lang.code && (
-                    <Check className="h-3 w-3" />
+                    <Check className="h-3 w-3" aria-hidden="true" />
                   )}
                 </button>
               ))}
@@ -150,8 +164,8 @@ export function Sidebar() {
 
       {/* Keyboard hint */}
       <div className="border-t border-zinc-800/60 px-4 py-3">
-        <div className="flex items-center gap-2 text-xs text-zinc-600">
-          <kbd className="rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 font-mono text-zinc-400">
+        <div className="flex items-center gap-2 text-xs text-zinc-600" aria-label="Keyboard shortcut hint">
+          <kbd className="rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 font-mono text-zinc-400" aria-label="Command key">
             ⌘K
           </kbd>
           <span>{t('common.quickSearch')}</span>

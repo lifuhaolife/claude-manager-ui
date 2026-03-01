@@ -1,6 +1,21 @@
 import { useStore } from '../store/useStore';
+import { apiCache } from '../utils/cache';
 
 const BASE = '/api';
+
+// Cache configuration
+const CACHE_KEYS = {
+  scan: 'api:scan',
+  skills: 'api:skills',
+  agents: 'api:agents',
+  commands: 'api:commands',
+  plugins: 'api:plugins',
+} as const;
+
+const CACHE_TTL = {
+  default: 60000, // 1 minute
+  config: 300000, // 5 minutes
+} as const;
 
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
@@ -41,51 +56,86 @@ export function useApi() {
   const { setScanResult, setSkills, setAgents, setCommands, setPlugins, setLoading } =
     useStore();
 
-  const loadScan = async () => {
-    const data = await fetchJson<Parameters<typeof setScanResult>[0]>(`${BASE}/scan`);
-    setScanResult(data);
-    return data;
+  const loadScan = async (useCache = true) => {
+    const fetcher = async () => {
+      const data = await fetchJson<Parameters<typeof setScanResult>[0]>(`${BASE}/scan`);
+      setScanResult(data);
+      return data;
+    };
+
+    if (useCache) {
+      return apiCache.get(CACHE_KEYS.scan, fetcher, CACHE_TTL.default);
+    }
+    return apiCache.refresh(CACHE_KEYS.scan, fetcher, CACHE_TTL.default);
   };
 
-  const loadSkills = async () => {
+  const loadSkills = async (useCache = true) => {
     setLoading(true, 'skills');
     try {
-      const data = await fetchJson<Parameters<typeof setSkills>[0]>(`${BASE}/skills`);
-      setSkills(data);
-      return data;
+      const fetcher = async () => {
+        const data = await fetchJson<Parameters<typeof setSkills>[0]>(`${BASE}/skills`);
+        setSkills(data);
+        return data;
+      };
+
+      if (useCache) {
+        return await apiCache.get(CACHE_KEYS.skills, fetcher, CACHE_TTL.default);
+      }
+      return await apiCache.refresh(CACHE_KEYS.skills, fetcher, CACHE_TTL.default);
     } finally {
       setLoading(false);
     }
   };
 
-  const loadAgents = async () => {
+  const loadAgents = async (useCache = true) => {
     setLoading(true, 'agents');
     try {
-      const data = await fetchJson<Parameters<typeof setAgents>[0]>(`${BASE}/agents`);
-      setAgents(data);
-      return data;
+      const fetcher = async () => {
+        const data = await fetchJson<Parameters<typeof setAgents>[0]>(`${BASE}/agents`);
+        setAgents(data);
+        return data;
+      };
+
+      if (useCache) {
+        return await apiCache.get(CACHE_KEYS.agents, fetcher, CACHE_TTL.default);
+      }
+      return await apiCache.refresh(CACHE_KEYS.agents, fetcher, CACHE_TTL.default);
     } finally {
       setLoading(false);
     }
   };
 
-  const loadCommands = async () => {
+  const loadCommands = async (useCache = true) => {
     setLoading(true, 'commands');
     try {
-      const data = await fetchJson<Parameters<typeof setCommands>[0]>(`${BASE}/commands`);
-      setCommands(data);
-      return data;
+      const fetcher = async () => {
+        const data = await fetchJson<Parameters<typeof setCommands>[0]>(`${BASE}/commands`);
+        setCommands(data);
+        return data;
+      };
+
+      if (useCache) {
+        return await apiCache.get(CACHE_KEYS.commands, fetcher, CACHE_TTL.default);
+      }
+      return await apiCache.refresh(CACHE_KEYS.commands, fetcher, CACHE_TTL.default);
     } finally {
       setLoading(false);
     }
   };
 
-  const loadPlugins = async () => {
+  const loadPlugins = async (useCache = true) => {
     setLoading(true, 'plugins');
     try {
-      const data = await fetchJson<Parameters<typeof setPlugins>[0]>(`${BASE}/plugins`);
-      setPlugins(data);
-      return data;
+      const fetcher = async () => {
+        const data = await fetchJson<Parameters<typeof setPlugins>[0]>(`${BASE}/plugins`);
+        setPlugins(data);
+        return data;
+      };
+
+      if (useCache) {
+        return await apiCache.get(CACHE_KEYS.plugins, fetcher, CACHE_TTL.default);
+      }
+      return await apiCache.refresh(CACHE_KEYS.plugins, fetcher, CACHE_TTL.default);
     } finally {
       setLoading(false);
     }
@@ -129,6 +179,14 @@ export function useApi() {
     await Promise.all([loadScan(), loadSkills(), loadAgents(), loadCommands(), loadPlugins()]);
   };
 
+  const invalidateCache = () => {
+    apiCache.clear();
+  };
+
+  const invalidateResource = (resource: keyof typeof CACHE_KEYS) => {
+    apiCache.invalidate(CACHE_KEYS[resource]);
+  };
+
   return {
     loadScan,
     loadSkills,
@@ -143,5 +201,7 @@ export function useApi() {
     exportPreview,
     exportRun,
     loadAll,
+    invalidateCache,
+    invalidateResource,
   };
 }
